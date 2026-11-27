@@ -22,6 +22,8 @@ datasets:
       - precip
       - cyclone_phase_space
   d4PDF:
+    fixed_path: d4pdf/TC
+    extra_path: "{experiment}/HFB_VOR_VERTAVG_jan-dec{year}_{experiment_id}_T63/"
   DESTINe:
     fixed_path: DESTINe
     extra_path: "{experiment}/{scenario}/TC/{hemisphere}/{model}_{scenario}_VOR_vertavg_{period}_T63/"
@@ -42,5 +44,28 @@ datasets:
       - vmax10m
       - cyclone_phase_space
   CANARI:
+    fixed_path: CANARI/HIST/TC
+    extra_path: "{experiment}/{member}/{hemisphere}/{experiment}_{member}_vor_vertavg_{months}{year}/"
+    filename: tr_trs_{sign}.2day_addvorT63_addwind925_addwind10m_addmslp_addprec.hart.new
+    variable_names:
+      - seven_level_vorticity
+      - winds_pressure
+      - precip
+      - cyclone_phase_space
   DYAMOND3:
+    fixed_path: DYAMOND3/TC
+    extra_path: "DYAMOND3_{configuration}_vor_vertavg_T63/"
+    filename: "tr_trs_{sign}.2day_addvor_addmslp_add10mw.new"
+    variable_names:
+      - seven_level_vorticity
+      - mslp
+      - vmax10m
   EERIE:
+    fixed_path: EERIE
+    extra_path: "{experiment}/TC/{hemisphere}/{experiment}_VOR_vertavg_{period}_T63/"
+    filename: tr_trs_{sign}.2day_addvor_addmslp_addwind10m.hart
+    variable_names:
+      - five_level_vorticity
+      - mslp
+      - vmax10m
+      - cyclone_phase_space
