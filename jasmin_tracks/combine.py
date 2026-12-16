@@ -71,10 +71,10 @@ def get_tracks(
 
             if filter_tcs_per_file:
                 if filter_tcs is True:
-                    all_tracks = select_tcs(all_tracks)
+                    tracks = select_tcs(tracks)
 
                 elif isinstance(filter_tcs, dict):
-                    all_tracks = select_tcs(all_tracks, **filter_tcs)
+                    tracks = select_tcs(tracks, **filter_tcs)
 
             if len(tracks.record) > 0:
                 all_tracks.append(tracks)
