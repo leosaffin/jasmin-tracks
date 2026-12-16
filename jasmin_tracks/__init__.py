@@ -59,13 +59,20 @@ def _format_string_by_keyword_subset(format_string, keywords):
 
 class TrackDataset:
     def __init__(
-        self, fixed_path, extra_path, filename, variable_names=None, alternatives=None
+        self,
+        fixed_path,
+        extra_path,
+        filename,
+        variable_names=None,
+        alternatives=None,
+        **kwargs,
     ):
         self.fixed_path = pathlib.Path(fixed_path)
         self.extra_path = extra_path
         self.filename = filename
         self.variable_names = variable_names
         self.alternatives = alternatives
+        self.info = kwargs
 
     @property
     def full_path(self):

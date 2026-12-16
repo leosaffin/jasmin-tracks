@@ -24,7 +24,7 @@ datasets:
   d4PDF:
     fixed_path: d4pdf/TC
     extra_path: "{experiment}/HFB_VOR_VERTAVG_jan-dec{year}_{experiment_id}_T63/"
-    filename:
+    filename: ""
   DESTINe:
     fixed_path: DESTINe
     extra_path: "{experiment}/{scenario}/TC/{hemisphere}/{model}_{scenario}_VOR_vertavg_{period}_T63/"
@@ -70,3 +70,20 @@ datasets:
       - mslp
       - vmax10m
       - cyclone_phase_space
+    experiment:
+      cy163: piControl, N96-ORCA1, 1851-2250
+      cy021: piControl, N216-ORCA025, 1851-2074
+      cx993: piControl, N640-ORCA12, 1851-2050
+      da156: historical, N96-ORCA1, 1851-2014
+      dc396: historical, N216-ORCA025, 1851-2014
+      di356: historical, N640-ORCA12, 1851-2014
+      dc015: SSP2-45, N96-ORCA1, 2015-2099
+      dg002: SSP2-45, N216-ORCA025, 2015-2099
+      dq389: SSP2-45, N640-ORCA12, 2015-2099
+      db365: piControl-4xCO2, N96-ORCA1, 1851-2048
+      db404: piControl-4xCO2, N216-ORCA025, 1851-2014
+      dd649: piControl-4xCO2, N640-ORCA12, 1851-1979
+      dg972: AMIP-style HighResMIPv2, N216, 1980-2022
+      dl959: AMIP-style HighResMIPv2, N216, 1980-2022
+      dg869: AMIP-style HighResMIPv2, N640, 1980-2022
+      dm010: AMIP-style HighResMIPv2, N640, 1980-2022
