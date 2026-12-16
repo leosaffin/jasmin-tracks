@@ -5,17 +5,22 @@ kws = dict(
     dataset="EERIE",
     drop=["hemisphere"],
     reduce_precision=True,
-    filter_tcs=True,
     mask_value=1e25,
 )
 
 for experiment in ["cx993", "cy021", "cy163"]:
     details = (
-        datasets["EERIE"].info[experiment].replace(",", "").replace(" ", "_").lower()
+        datasets["EERIE"]
+        .info["experiment"][experiment]
+        .replace(",", "")
+        .replace(" ", "_")
+        .lower()
     )
 
     tracks = combine.get_tracks(
         **kws,
+        filter_tcs=True,
+        filter_tcs_per_file=True,
         fix_times=True,
         experiment=experiment,
     )

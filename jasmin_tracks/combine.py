@@ -34,6 +34,7 @@ def get_tracks(
     mask_value=None,
     fix_times=False,
     filter_tcs=False,
+    filter_tcs_per_file=False,
     **kwargs,
 ):
     if isinstance(dataset, str):
@@ -68,18 +69,29 @@ def get_tracks(
 
                     tracks[key] = ("record", [details[key]] * len(tracks.time))
 
-            all_tracks.append(tracks)
+            if filter_tcs_per_file:
+                if filter_tcs is True:
+                    all_tracks = select_tcs(all_tracks)
+
+                elif isinstance(filter_tcs, dict):
+                    all_tracks = select_tcs(all_tracks, **filter_tcs)
+
+            if len(tracks.record) > 0:
+                all_tracks.append(tracks)
+            else:
+                print(f"No tracks found in {fname}")
         except AttributeError as e:
             warnings.warn(f"Failed to get details from file {fname}\n" + str(e) + "\n")
 
     all_tracks = huracanpy.concat_tracks(all_tracks, keep_track_id=True)
     all_tracks = gather_vorticity_profile(all_tracks)
 
-    if filter_tcs is True:
-        all_tracks = select_tcs(all_tracks)
+    if not filter_tcs_per_file:
+        if filter_tcs is True:
+            all_tracks = select_tcs(all_tracks)
 
-    elif isinstance(filter_tcs, dict):
-        all_tracks = select_tcs(all_tracks, **filter_tcs)
+        elif isinstance(filter_tcs, dict):
+            all_tracks = select_tcs(all_tracks, **filter_tcs)
 
     if drop is not None:
         all_tracks = all_tracks.drop_vars(drop)
