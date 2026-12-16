@@ -79,7 +79,7 @@ datasets:
     fixed_path: NOAA-20CRv3/TC/NOAA-20CRv3
     extra_path: NOAA-20CRv3_VOR_VERTAVG_{month_range}{year}_{ensemble_member:03d}_T63/
     filename: tr_trs_{sign}.2day_addT63vor_addw925_addw10m_addmslp_addprecip
-        variable_names:
+    variable_names:
       - seven_level_vorticity
       - winds_pressure
       - precip
