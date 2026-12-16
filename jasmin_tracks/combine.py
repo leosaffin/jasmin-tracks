@@ -70,6 +70,7 @@ def get_tracks(
                     tracks[key] = ("record", [details[key]] * len(tracks.time))
 
             if filter_tcs_per_file:
+                tracks = gather_vorticity_profile(tracks)
                 if filter_tcs is True:
                     tracks = select_tcs(tracks)
 
@@ -84,7 +85,9 @@ def get_tracks(
             warnings.warn(f"Failed to get details from file {fname}\n" + str(e) + "\n")
 
     all_tracks = huracanpy.concat_tracks(all_tracks, keep_track_id=True)
-    all_tracks = gather_vorticity_profile(all_tracks)
+
+    if not filter_tcs_per_file and not filter_tcs:
+        all_tracks = gather_vorticity_profile(all_tracks)
 
     if not filter_tcs_per_file:
         if filter_tcs is True:
