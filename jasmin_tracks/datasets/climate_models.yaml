@@ -24,6 +24,7 @@ datasets:
   d4PDF:
     fixed_path: d4pdf/TC
     extra_path: "{experiment}/HFB_VOR_VERTAVG_jan-dec{year}_{experiment_id}_T63/"
+    filename:
   DESTINe:
     fixed_path: DESTINe
     extra_path: "{experiment}/{scenario}/TC/{hemisphere}/{model}_{scenario}_VOR_vertavg_{period}_T63/"
