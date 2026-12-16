@@ -70,6 +70,9 @@ datasets:
       - mslp
       - vmax10m
       - cyclone_phase_space
+    alternatives:
+      tcident:
+        filename: tr_trs_{sign}.2day_addvor_addmslp_addwind10m.hart.tcident.new
     experiment:
       cy163: piControl, N96-ORCA1, 1851-2250
       cy021: piControl, N216-ORCA025, 1851-2074
