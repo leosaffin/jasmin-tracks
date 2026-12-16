@@ -11,21 +11,10 @@ datasets:
       nolat-nwc-tcident:
         filename: "tr_trs_{sign}.2day_addT63vor_addmslp_add925wind_\
           add10mwind.nolat.nwc.tcident.hart"
-        variable_names:
-          - standard_track
-          - cyclone_phase_space
       nolat-tcident:
         filename: tr_trs_{sign}.2day_addT63vor_addmslp_add925wind_add10mwind.nolat.tcident.hart
-        variable_names:
-          - standard_track
-          - cyclone_phase_space
       tcident:
         filename: tr_trs_{sign}.2day_addT63vor_addmslp_add925wind_add10mwind.tcident.new
-        variable_names:
-          - standard_track
-      matches:
-        extra_path: MATCH-{hemisphere}/
-        filename: ERA5_{year}_match_yes.dat
         variable_names:
           - standard_track
 
@@ -39,14 +28,8 @@ datasets:
     alternatives:
       nolat-nwc-tcident:
         filename: tr_trs_{sign}.2day_addT63vor_addmslp_addw925_addw10m.nolat.nwc.tcident.hart.new
-        variable_names:
-          - standard_track
-          - cyclone_phase_space
       nolat-tcident:
         filename: tr_trs_{sign}.2day_addT63vor_addmslp_addw925_addw10m.nolat.tcident.hart.new
-        variable_names:
-          - standard_track
-          - cyclone_phase_space
       tcident:
         filename: tr_trs_{sign}.2day_addT63vor_addmslp_addw925_addw10m.tcident.new
         variable_names:
@@ -96,10 +79,10 @@ datasets:
     fixed_path: NOAA-20CRv3/TC/NOAA-20CRv3
     extra_path: NOAA-20CRv3_VOR_VERTAVG_{month_range}{year}_{ensemble_member:03d}_T63/
     filename: tr_trs_{sign}.2day_addT63vor_addw925_addw10m_addmslp_addprecip
+        variable_names:
+      - seven_level_vorticity
+      - winds_pressure
+      - precip
     alternatives:
       tcident:
         filename: tr_trs_{sign}.2day_addT63vor_addw925_addw10m_addmslp_addprecip.tcident.new
-        variable_names:
-          - twentieth_century_reanalysis
-    variable_names:
-      - twentieth_century_reanalysis

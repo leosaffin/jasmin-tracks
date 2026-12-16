@@ -20,19 +20,25 @@ datasets:
     extra_path: "{YYYYMMDDHH}/S2S_VOR850_{YYYYMMDDHH}_{ensemble_member}_T42_hilat/"
     filename: tr_trs_{sign}.2day_addvorT63_addwind850_addmslp.new.gz
     variable_names:
-      - csf_track
+      - three_level_vorticity
+      - vmax850hpa
+      - mslp
   SEAS5-20C:
     fixed_path: ANTJE/guxf
     extra_path: "{YYYYMMDDHH}/S2S_VOR850_{YYYYMMDDHH}_{ensemble_member}_T42_hilat/"
     filename: tr_trs_{sign}.2day_addvorT63_addwind850_addmslp.new
+    variable_names:
+      - three_level_vorticity
+      - vmax850hpa
+      - mslp
     alternatives:
       nolat-tcident:
         filename: tr_trs_{sign}.2day_addvorT63_addwind850_addmslp.nolat.tcident.hart.new
         variable_names:
-          - csf_track
+          - three_level_vorticity
+          - vmax850hpa
+          - mslp
           - cyclone_phase_space
-    variable_names:
-      - csf_track
   SEAS5:
     fixed_path: SEAS5/SEAS5/TC
     extra_path: "{YYYYMMDDHH}/S2S_VOR_VERTAVG_{YYYYMMDDHH}_{ensemble_member}_T63/"
